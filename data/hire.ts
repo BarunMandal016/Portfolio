@@ -7,6 +7,7 @@ export const TASK_CATEGORIES = [
   "AI / GenAI Integration",
   "DevOps & Infrastructure",
   "Database Design & Optimization",
+  "CI/CD intergration"
 ];
 
 export const TASK_COMPLEXITIES: TaskComplexity[] = [
