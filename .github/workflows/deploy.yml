@@ -57,6 +57,7 @@ jobs:
         run: pnpm build
         env:
           NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
+          NEXT_PUBLIC_WEB3FORMS_URL: ${{ vars.WEB3FORMS_URL }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

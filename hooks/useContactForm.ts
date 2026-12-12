@@ -4,7 +4,6 @@ import { useState, useCallback } from "react"
 import { toast } from "sonner"
 import type { ContactFormData } from "@/types"
 import configurations from "@/lib/config"
-import { WEB3FORMS_URL } from "@/lib/constants"
 
 interface FormState {
   status: "idle" | "submitting" | "success" | "error"
@@ -58,7 +57,7 @@ export function useContactForm() {
       setState({ status: "submitting", error: null })
 
       try {
-        const response = await fetch(WEB3FORMS_URL, {
+        const response = await fetch(configurations.WEB3FORMS_URL, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
