@@ -4,7 +4,6 @@ import { useState } from "react"
 import { toast } from "sonner"
 import { Card, CardContent } from "@/components/ui/card"
 import { FormInput, FormTextarea, FormSelect } from "@/components/FormFields"
-// import { WEB3FORMS_ACCESS_KEY } from "@/lib/constants"
 import configurations from "@/lib/config"
 import {
   TASK_CATEGORIES,
@@ -19,8 +18,6 @@ import {
   Lightbulb,
   Sparkles,
 } from "lucide-react"
-
-const WEB3FORMS_URL = "https://api.web3forms.com/submit"
 
 interface TaskFormData {
   name: string
@@ -80,7 +77,7 @@ export default function AssignTaskForm() {
     setError(null)
 
     try {
-      const response = await fetch(WEB3FORMS_URL, {
+      const response = await fetch(configurations.WEB3FORMS_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
