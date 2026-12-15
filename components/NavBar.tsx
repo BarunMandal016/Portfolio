@@ -3,10 +3,10 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Menu, Terminal, X } from "lucide-react"
-import TerminalComponent from "./TerminalComponent"
-import ThemeToggle from "./ThemeToggle"
+import TerminalComponent from "@/components/TerminalComponent"
+import ThemeToggle from "@/components/ThemeToggle"
 import { NAV_ITEMS, SITE_NAME } from "@/data"
-import { Button } from "./ui/button"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 export default function Navbar() {
@@ -20,8 +20,7 @@ export default function Navbar() {
   }, [pathname])
 
   return (
-    <header className="sticky z-10 top-0 backdrop-blur-xl border-b">
-
+    <header className="sticky z-10 top-0 backdrop-blur-xl border-b print:hidden">
       <nav className="max-w-5xl mx-auto flex items-center justify-between py-4 sm:px-0 px-0">
         <Link href="/" className="group flex items-center gap-2">
           <span className="font-semibold font-serif text-xl sm:text-3xl">
@@ -29,59 +28,63 @@ export default function Navbar() {
           </span>
         </Link>
         <div className="flex-1 flex justify-end items-center gap-2">
+          <div className="hidden md:flex items-center gap-1">
+            {NAV_ITEMS.map((item) => {
+              const isActive = pathname === item.href
+              return (
+                <Link
+                  href={item.href}
+                  key={item.name}
+                  className={cn(
+                    "relative text-sm font-medium px-3 py-2 rounded-lg transition-colors hover:scale-105",
+                    isActive
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {item.name}
+                </Link>
+              )
+            })}
+          </div>
 
-        <div className="hidden md:flex items-center gap-1">
-          {NAV_ITEMS.map((item) => {
-            const isActive = pathname === item.href
-            return (
-              <Link
-                href={item.href}
-                key={item.name}
-                className={cn(
-                  "relative text-sm font-medium px-3 py-2 rounded-lg transition-colors hover:scale-105",
-                  isActive
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
+          <div className="flex items-center gap-2">
+            <TerminalComponent>
+              <Button
+                className="rounded-lg flex items-center border justify-center text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors cursor-pointer"
+                aria-label="Open terminal"
+                title="Open terminal (Ctrl/⌘ + K)"
+                variant={"outline"}
               >
-                {item.name}
-              </Link>
-            )
-          })}
-        </div>
+                <Terminal className="size-4" />
+                Terminal
+              </Button>
+            </TerminalComponent>
 
-        <div className="flex items-center gap-2">
-          <TerminalComponent>
+            <ThemeToggle />
+
             <Button
-              className="rounded-lg flex items-center border justify-center text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors cursor-pointer"
-              aria-label="Open terminal"
+              className="md:hidden bg-accent size-8 rounded-sm border hover:border-foreground/50 flex items-center justify-center cursor-pointer hover:text-foreground hover:bg-accent/60 transition-colors"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
               variant={"outline"}
             >
-              <Terminal className="size-4" />
-              Terminal
+              {mobileOpen ? (
+                <X className="size-5" />
+              ) : (
+                <Menu className="size-5" />
+              )}
             </Button>
-          </TerminalComponent>
-
-          <ThemeToggle />
-
-          <Button
-            className="md:hidden bg-accent size-8 rounded-sm border hover:border-foreground/50 flex items-center justify-center cursor-pointer hover:text-foreground hover:bg-accent/60 transition-colors"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-            variant={"outline"}
-          >
-            {mobileOpen ? (
-              <X className="size-5" />
-            ) : (
-              <Menu className="size-5" />
-            )}
-          </Button>
+          </div>
         </div>
-        </div>
-
       </nav>
 
+      {/* inert keeps the collapsed menu's links out of the keyboard tab order */}
       <div
+        id="mobile-menu"
+        inert={!mobileOpen}
         className={cn(
           "md:hidden overflow-hidden transition-all duration-300 ease-in-out",
           mobileOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0",

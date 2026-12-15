@@ -1,17 +1,17 @@
 import {
-  SITE_NAME,
+  AUTHOR_NAME,
   SITE_URL,
   SITE_DESCRIPTION,
   EMAIL,
   GITHUB_URL,
   LINKEDIN_URL,
-} from "@/data";
+} from "@/data"
 
-export function JsonLd() {
+export default function JsonLd() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: SITE_NAME,
+    name: AUTHOR_NAME,
     url: SITE_URL,
     email: EMAIL,
     jobTitle: "Software Developer",
@@ -44,12 +44,12 @@ export function JsonLd() {
       "@type": "EducationalOrganization",
       name: "IOE-ERC, Dharan",
     },
-  };
+  }
 
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
     />
-  );
+  )
 }

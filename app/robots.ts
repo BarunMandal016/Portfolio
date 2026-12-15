@@ -1,7 +1,7 @@
-import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/data";
+import type { MetadataRoute } from "next"
+import { SITE_URL } from "@/data"
 
-export const dynamic = "force-static";
+export const dynamic = "force-static"
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -10,5 +10,5 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
-  };
+  }
 }

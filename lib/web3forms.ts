@@ -6,10 +6,15 @@ interface Web3FormsPayload {
   subject: string
   message: string
   botcheck?: boolean
+  /** Single-use token from the hCaptcha widget */
+  captchaToken: string
 }
 
 /** Sends a form submission to Web3Forms. Throws an Error with a user-facing message on failure. */
-export async function sendToWeb3Forms(payload: Web3FormsPayload) {
+export async function sendToWeb3Forms({
+  captchaToken,
+  ...fields
+}: Web3FormsPayload) {
   let result: { success: boolean; message?: string }
 
   try {
@@ -21,8 +26,9 @@ export async function sendToWeb3Forms(payload: Web3FormsPayload) {
       },
       body: JSON.stringify({
         access_key: configurations.WEB3FORMS_ACCESS_KEY,
-        from_name: payload.name,
-        ...payload,
+        from_name: fields.name,
+        ...fields,
+        "h-captcha-response": captchaToken,
       }),
     })
     result = await response.json()

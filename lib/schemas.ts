@@ -8,6 +8,9 @@ const email = z
   .min(1, "Email is required")
   .pipe(z.email("Invalid email address"))
 
+// Token from the hCaptcha widget; empty until the visitor solves it
+const captcha = z.string().min(1, "Please complete the captcha")
+
 export const contactSchema = z.object({
   name,
   email,
@@ -15,6 +18,7 @@ export const contactSchema = z.object({
   message: z.string().trim().min(10, "Message must be at least 10 characters"),
   // Honeypot: real users never tick this, Web3Forms rejects submissions that do
   botcheck: z.boolean(),
+  captcha,
 })
 
 export const taskSchema = z.object({
@@ -28,6 +32,7 @@ export const taskSchema = z.object({
     .trim()
     .min(10, "Task description must be at least 10 characters"),
   deadline: z.string(),
+  captcha,
 })
 
 export type ContactFormValues = z.infer<typeof contactSchema>

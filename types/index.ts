@@ -43,6 +43,8 @@ export interface HomeEducation {
 }
 
 export interface HomeProject {
+  /** URL name for the case-study page: /projects/<slug> */
+  slug: string
   title: string
   description: string
   tag: string
@@ -51,6 +53,10 @@ export interface HomeProject {
   metrics: string[]
   tech: string[]
   details: string[]
+  /** Optional links shown on the case-study page */
+  links?: { live?: string; repo?: string }
+  /** Optional long-form write-up; each section only appears when filled in */
+  caseStudy?: { problem?: string; approach?: string; outcome?: string }
 }
 
 // ── Terminal ──

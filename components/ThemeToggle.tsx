@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 import { Moon, Sun } from "lucide-react"
-import { Button } from "./ui/button"
+import { Button } from "@/components/ui/button"
 
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
@@ -18,7 +18,9 @@ export default function ThemeToggle() {
     <Button
       variant="outline"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={mounted ? `Switch to ${isDark ? "light" : "dark"} mode` : "Toggle theme"}
+      aria-label={
+        mounted ? `Switch to ${isDark ? "light" : "dark"} mode` : "Toggle theme"
+      }
       className="rounded-lg border-none text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors cursor-pointer"
     >
       {mounted ? (

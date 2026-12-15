@@ -1,4 +1,4 @@
-import type { SkillCategory } from "@/types";
+import type { SkillCategory } from "@/types"
 
 export const SKILL_DATA: SkillCategory[] = [
   {
@@ -71,7 +71,7 @@ export const SKILL_DATA: SkillCategory[] = [
     bars: [],
     pills: ["GraphQL", "RabbitMQ", "Pub/Sub", "Cypress", "Stripe"],
   },
-];
+]
 
 export const CORE_SKILLS = [
   "JavaScript",
@@ -97,4 +97,4 @@ export const CORE_SKILLS = [
   "GraphQL",
   "RabbitMQ",
   "Cypress",
-];
+]

@@ -276,14 +276,7 @@ body > * {
   transform: rotateY(180deg);
 }
 
-/* ── GitHub graph ── */
-.gh-graph-container {
-  overflow: hidden;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  padding: 16px;
-}
+/* ── GitHub graph (only the rules that need pseudo-elements; the rest is inline Tailwind) ── */
 .gh-grid-scroll {
   overflow-x: auto;
   scrollbar-width: thin;
@@ -299,14 +292,6 @@ body > * {
   background: var(--border);
   border-radius: 4px;
 }
-.gh-cell {
-  width: 16px;
-  height: 16px;
-  border-radius: 2px;
-  position: relative;
-  flex-shrink: 0;
-}
-
 .gh-tooltip {
   position: absolute;
   bottom: calc(100% + 6px);
@@ -336,30 +321,19 @@ body > * {
   border-top-color: var(--border);
 }
 
-.gh-month-row {
-  display: flex;
-  margin-bottom: 4px;
-}
-.gh-month-label {
-  position: absolute;
-  font-size: 0.65rem;
-  color: var(--muted-foreground);
-}
-.gh-day-label-spacer {
-  width: 32px;
-  flex-shrink: 0;
-}
-.gh-day-labels {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  width: 32px;
-  flex-shrink: 0;
-}
-.gh-day-labels span {
-  height: 12px;
-  font-size: 0.6rem;
-  color: var(--muted-foreground);
-  display: flex;
-  align-items: center;
+/* ── Print ── */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  /* Browsers drop backgrounds when printing, so always print light-theme colours */
+  :root,
+  .dark {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0 0 0);
+    --card: oklch(1 0 0);
+    --muted-foreground: oklch(0.38 0.015 260);
+    --border: oklch(0 0 0 / 16%);
+  }
 }

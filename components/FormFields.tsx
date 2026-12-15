@@ -4,6 +4,7 @@ import { useId, type ComponentProps, type ReactNode } from "react"
 import { AlertCircle, CheckCircle, Loader2, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import HCaptcha from "@/components/HCaptcha"
 import { cn } from "@/lib/utils"
 
 const FIELD_CLASSES =
@@ -102,6 +103,22 @@ export function FormSelect({
         ))}
       </select>
     </Field>
+  )
+}
+
+/** hCaptcha with its validation message. `onChange` gets the token, or "" once it expires. */
+export function FormCaptcha({
+  error,
+  onChange,
+}: {
+  error?: string
+  onChange: (token: string) => void
+}) {
+  return (
+    <div className="space-y-1.5">
+      <HCaptcha onVerify={onChange} onExpire={() => onChange("")} />
+      {error && <p className="text-xs text-red-400">{error}</p>}
+    </div>
   )
 }
 

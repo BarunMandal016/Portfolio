@@ -1,16 +1,16 @@
-"use client";
-import { useEffect, useRef, useState } from "react";
-import { SKILL_DATA } from "@/data";
-import type { SkillBar, SkillCategory } from "@/types";
+"use client"
+import { SKILL_DATA } from "@/data"
+import { useInView } from "@/hooks/useInView"
+import type { SkillBar, SkillCategory } from "@/types"
 
 function SkillBarRow({
   bar,
   delay,
   visible,
 }: {
-  bar: SkillBar;
-  delay: number;
-  visible: boolean;
+  bar: SkillBar
+  delay: number
+  visible: boolean
 }) {
   return (
     <div className="skill-bar-track">
@@ -27,37 +27,20 @@ function SkillBarRow({
         {bar.level}%
       </span>
     </div>
-  );
+  )
 }
 
 function SkillCategoryBlock({
   category,
   index,
 }: {
-  category: SkillCategory;
-  index: number;
+  category: SkillCategory
+  index: number
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const { ref, inView: visible } = useInView<HTMLDivElement>(0.2)
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const baseDelay = index * 0.15;
-  const isPurple = category.accent === "purple";
+  const baseDelay = index * 0.15
+  const isPurple = category.accent === "purple"
 
   return (
     <div
@@ -102,7 +85,7 @@ function SkillCategoryBlock({
         </div>
       )}
     </div>
-  );
+  )
 }
 
 export default function SkillsPage() {
@@ -128,5 +111,5 @@ export default function SkillsPage() {
         ))}
       </div>
     </section>
-  );
+  )
 }

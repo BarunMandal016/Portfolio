@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { SITE_URL } from "@/data";
+import type { Metadata } from "next"
+import { SITE_URL } from "@/data"
 
 export const metadata: Metadata = {
   title: "Skills & Expertise",
@@ -8,8 +8,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/skills`,
   },
-};
+}
 
-export default function SkillsLayout({ children }: { children: React.ReactNode }) {
-  return children;
+export default function SkillsLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return children
 }

@@ -1,9 +1,7 @@
 "use client"
-import { Libre_Baskerville } from "next/font/google"
 import profile from "../../public/profile.jpg"
 import Image from "next/image"
 import { useState } from "react"
-import { motion } from "framer-motion"
 import {
   Briefcase,
   ArrowRight,
@@ -19,51 +17,19 @@ import {
   CORE_SKILLS,
 } from "@/data"
 import type { HomeProject } from "@/types"
-import { fadeUp } from "@/lib/motion"
 import { Badge } from "@/components/ui/badge"
+import Reveal from "@/components/Reveal"
 import GitHubGraph from "@/components/GitHubGraph"
 import AssignTaskForm from "@/components/AssignTaskForm"
-
-const libreBaskerville = Libre_Baskerville({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-})
-
-const DOC_LINE_WIDTHS = ["w-3/4", "w-full", "w-5/6", "w-2/3"]
-
-const TAG_CLASSES =
-  "inline-flex items-center px-3 py-1 rounded-md border text-[0.7rem] font-semibold font-mono tracking-wide"
-const BTN_CLASSES =
-  "inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border text-sm font-semibold transition-all duration-300 cursor-pointer"
-const METRIC_CHIP_CLASSES =
-  "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-medium bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/20"
-const DETAIL_ITEM_CLASSES =
-  "relative pl-4 text-sm text-muted-foreground leading-relaxed before:content-[''] before:absolute before:left-0 before:top-[0.55em] before:size-[5px] before:rounded-full before:bg-accent-blue/50"
-
-const ACCENT_STYLES: Record<
-  HomeProject["accent"],
-  { visual: string; tag: string; btn: string; node: string }
-> = {
-  blue: {
-    visual: "bg-linear-to-br from-accent-blue/25 to-accent-blue/10",
-    tag: "bg-accent-blue/15 text-accent-blue border-accent-blue/30",
-    btn: "text-accent-blue bg-accent-blue/10 border-accent-blue/25 hover:bg-accent-blue/20 hover:border-accent-blue/50",
-    node: "bg-accent-blue",
-  },
-  purple: {
-    visual: "bg-linear-to-br from-accent-purple/30 to-accent-purple/10",
-    tag: "bg-accent-purple/15 text-accent-purple dark:text-[#a78bca] border-accent-purple/40",
-    btn: "text-accent-purple dark:text-[#a78bca] bg-accent-purple/10 border-accent-purple/30 hover:bg-accent-purple/20 hover:border-accent-purple/55",
-    node: "bg-accent-purple",
-  },
-  amber: {
-    visual: "bg-linear-to-br from-amber-500/25 to-red-500/10",
-    tag: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/35",
-    btn: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/25 hover:bg-amber-500/20 hover:border-amber-500/50",
-    node: "bg-linear-to-br from-amber-500 to-red-500",
-  },
-}
+import ProjectVisual from "@/components/ProjectVisual"
+import { libreBaskerville } from "@/lib/fonts"
+import {
+  ACCENT_STYLES,
+  BTN_CLASSES,
+  DETAIL_ITEM_CLASSES,
+  METRIC_CHIP_CLASSES,
+  TAG_CLASSES,
+} from "@/lib/project-styles"
 
 function ShippedCard({
   project,
@@ -76,45 +42,12 @@ function ShippedCard({
   const accent = ACCENT_STYLES[project.accent]
 
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      variants={fadeUp}
-      transition={{ duration: 0.5, delay: index * 0.15 }}
-    >
+    <Reveal delay={index * 150}>
       <div className="flip-card h-full">
         <div className={`flip-card-inner ${flipped ? "flipped" : ""}`}>
           {/* Front */}
           <div className="flip-face h-full flex flex-col">
-            <div
-              className={`${accent.visual} relative h-44 p-5 flex items-center justify-center gap-4`}
-            >
-              <span
-                className={`${TAG_CLASSES} ${accent.tag} absolute top-3 right-3`}
-              >
-                {project.tag}
-              </span>
-              <div className="w-20 h-24 rounded-md border border-foreground/20 bg-foreground/5 p-2.5 space-y-2">
-                {DOC_LINE_WIDTHS.map((width) => (
-                  <div
-                    key={width}
-                    className={`h-1.5 rounded-full bg-foreground/25 ${width}`}
-                  />
-                ))}
-              </div>
-              <div className="w-8 border-t-2 border-dashed border-foreground/30" />
-              <div
-                className={`rounded-lg px-4 py-3 text-center shadow-lg ${accent.node}`}
-              >
-                <div className="text-xs font-bold text-white">
-                  {project.visual.node}
-                </div>
-                <div className="text-[10px] text-white/70">
-                  {project.visual.sub}
-                </div>
-              </div>
-            </div>
+            <ProjectVisual project={project} className="h-44" />
 
             <div className="p-5 flex flex-col gap-4 grow">
               <div>
@@ -156,6 +89,12 @@ function ShippedCard({
                 >
                   View details <ArrowRight className="size-3.5" />
                 </button>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Case study →
+                </Link>
               </div>
             </div>
           </div>
@@ -187,7 +126,7 @@ function ShippedCard({
           </div>
         </div>
       </div>
-    </motion.div>
+    </Reveal>
   )
 }
 
@@ -261,29 +200,16 @@ export default function Home() {
       <section className="grid grid-cols-1 sm:grid-cols-2 py-14 sm:py-20 gap-8">
         <div className="flex flex-col justify-between">
           <div>
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              transition={{ duration: 0.5 }}
+            <h1
+              className={`animate-fade-up motion-reduce:animate-none text-4xl md:text-5xl lg:text-6xl font-bold ${libreBaskerville.className}`}
             >
-              <h1
-                className={`text-4xl md:text-5xl lg:text-6xl font-bold ${libreBaskerville.className}`}
-              >
-                Barun Mandal
-              </h1>
-            </motion.div>
+              Barun Mandal
+            </h1>
 
-            <motion.p
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="text-[15px] text-muted-foreground max-w-md leading-relaxed"
-            >
+            <p className="animate-fade-up [animation-delay:300ms] motion-reduce:animate-none text-[15px] text-muted-foreground max-w-md leading-relaxed">
               3+ years of hands-on experience in building projects and
               practicing industry standards.
-            </motion.p>
+            </p>
           </div>
           <section className="h-max">
             <SectionHeader title="Experience" />
@@ -357,14 +283,7 @@ export default function Home() {
       </section>
 
       <section className="py-16 border-t border-foreground/25">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          transition={{ duration: 0.5 }}
-          className="text-center"
-        >
+        <Reveal className="text-center">
           <h2
             className={`text-3xl md:text-4xl font-bold ${libreBaskerville.className}`}
           >
@@ -390,17 +309,12 @@ export default function Home() {
               {showTaskForm ? "Hide the task form" : "Test Me First"}
             </button>
           </div>
-        </motion.div>
+        </Reveal>
 
         {showTaskForm && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="mt-8 max-w-3xl mx-auto text-left"
-          >
+          <div className="animate-fade-up motion-reduce:animate-none mt-8 max-w-3xl mx-auto text-left">
             <AssignTaskForm />
-          </motion.div>
+          </div>
         )}
       </section>
     </div>

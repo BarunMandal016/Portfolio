@@ -1,10 +1,12 @@
 "use client"
 
+import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "sonner"
 import { Card, CardContent } from "@/components/ui/card"
 import {
+  FormCaptcha,
   FormError,
   FormInput,
   FormSuccess,
@@ -20,14 +22,18 @@ const DEFAULT_VALUES: ContactFormValues = {
   subject: "",
   message: "",
   botcheck: false,
+  captcha: "",
 }
 
 export default function ContactForm() {
+  // Changing the key remounts the captcha, giving the visitor a fresh challenge
+  const [captchaKey, setCaptchaKey] = useState(0)
   const {
     register,
     handleSubmit,
     reset,
     setError,
+    setValue,
     clearErrors,
     formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm({
@@ -36,15 +42,19 @@ export default function ContactForm() {
     mode: "onTouched",
   })
 
-  const onSubmit = async (values: ContactFormValues) => {
+  const onSubmit = async ({ captcha, ...values }: ContactFormValues) => {
     try {
       await sendToWeb3Forms({
         ...values,
         subject: values.subject || `Portfolio message from ${values.name}`,
+        captchaToken: captcha,
       })
       toast.success("Message sent! I'll get back to you soon.")
     } catch (error) {
       setError("root", { message: (error as Error).message })
+      // Captcha tokens are single-use, so the retry needs a new one
+      setValue("captcha", "")
+      setCaptchaKey((key) => key + 1)
     }
   }
 
@@ -108,6 +118,14 @@ export default function ContactForm() {
             required
             error={errors.message?.message}
             {...register("message")}
+          />
+
+          <FormCaptcha
+            key={captchaKey}
+            error={errors.captcha?.message}
+            onChange={(token) =>
+              setValue("captcha", token, { shouldValidate: token !== "" })
+            }
           />
 
           <FormError message={errors.root?.message} />

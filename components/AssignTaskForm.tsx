@@ -1,11 +1,13 @@
 "use client"
 
+import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "sonner"
 import { Lightbulb, Sparkles } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import {
+  FormCaptcha,
   FormError,
   FormInput,
   FormSelect,
@@ -25,9 +27,12 @@ const DEFAULT_VALUES: TaskFormValues = {
   complexity: TASK_COMPLEXITIES[1].label,
   description: "",
   deadline: "",
+  captcha: "",
 }
 
 export default function AssignTaskForm() {
+  // Changing the key remounts the captcha, giving the visitor a fresh challenge
+  const [captchaKey, setCaptchaKey] = useState(0)
   const {
     register,
     handleSubmit,
@@ -59,10 +64,14 @@ export default function AssignTaskForm() {
           "",
           values.description,
         ].join("\n"),
+        captchaToken: values.captcha,
       })
       toast.success("Task received! I'll get back to you with a timeline.")
     } catch (error) {
       setError("root", { message: (error as Error).message })
+      // Captcha tokens are single-use, so the retry needs a new one
+      setValue("captcha", "")
+      setCaptchaKey((key) => key + 1)
     }
   }
 
@@ -159,6 +168,14 @@ export default function AssignTaskForm() {
             label="Deadline (Optional)"
             type="date"
             {...register("deadline")}
+          />
+
+          <FormCaptcha
+            key={captchaKey}
+            error={errors.captcha?.message}
+            onChange={(token) =>
+              setValue("captcha", token, { shouldValidate: token !== "" })
+            }
           />
 
           <FormError message={errors.root?.message} />

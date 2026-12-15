@@ -2,6 +2,7 @@ import type { HomeProject } from "@/types"
 
 export const HOME_PROJECTS: HomeProject[] = [
   {
+    slug: "hirematch",
     title: "HireMatch",
     description:
       "Candidate-screening platform that compares resumes with job descriptions and provides summaries and ranked matches using vector search and GenAI.",
@@ -19,6 +20,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
   },
   {
+    slug: "slack-sales-bot",
     title: "Slack Sales Bot",
     description:
       "Internal Slack chatbot for querying sales leads, opportunities, and client data, with role-based access control.",
@@ -33,6 +35,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
   },
   {
+    slug: "hamro-mart",
     title: "Hamro Mart",
     description:
       "E-commerce project with a storefront, cart, checkout, and admin tools for inventory and orders.",
@@ -48,6 +51,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
   },
   {
+    slug: "callback",
     title: "Callback",
     description:
       "Job-search project for international students exploring opportunity discovery, listing screening, resume tailoring, and recruiter-contact lookup.",
@@ -64,6 +68,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
   },
   {
+    slug: "acre",
     title: "Acre",
     description:
       "Lead-management project for real estate agents to track prospects, find opportunities, and follow their pipeline.",
@@ -80,6 +85,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
   },
   {
+    slug: "nexus",
     title: "Nexus",
     description:
       "Content-publishing project for articles, blogs, notes, and documentation, with tags, author profiles, and Markdown support.",
@@ -96,3 +102,6 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
   },
 ]
+
+export const getProject = (slug: string) =>
+  HOME_PROJECTS.find((project) => project.slug === slug)
