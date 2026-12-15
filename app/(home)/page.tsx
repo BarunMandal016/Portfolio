@@ -18,7 +18,7 @@ import {
   HOME_PROJECTS,
   CORE_SKILLS,
 } from "@/data"
-import type { HomeExperience, HomeProject } from "@/types"
+import type { HomeProject } from "@/types"
 import { fadeUp } from "@/lib/motion"
 import { Badge } from "@/components/ui/badge"
 import GitHubGraph from "@/components/GitHubGraph"
@@ -163,9 +163,7 @@ function ShippedCard({
           {/* Back */}
           <div className="flip-face flip-face-back p-5 flex flex-col gap-4">
             <div className="flex items-start justify-between gap-2">
-              <h3
-                className={`text-xl font-bold ${libreBaskerville.className}`}
-              >
+              <h3 className={`text-xl font-bold ${libreBaskerville.className}`}>
                 {project.title}
               </h3>
               <span className={`${TAG_CLASSES} ${accent.tag} shrink-0`}>
@@ -193,11 +191,15 @@ function ShippedCard({
   )
 }
 
-function ExperienceCard({
-  item,
+function TimelineCard({
+  title,
+  organization,
+  period,
   education = false,
 }: {
-  item: HomeExperience
+  title: string
+  organization: string
+  period: string
   education?: boolean
 }) {
   const Icon = education ? GraduationCap : Briefcase
@@ -211,14 +213,14 @@ function ExperienceCard({
           />
         </div>
         <div className="min-w-0">
-          <h3 className="text-sm font-semibold leading-tight">{item.role}</h3>
+          <h3 className="text-sm font-semibold leading-tight">{title}</h3>
           <div className="flex items-center gap-2 mt-0.5 text-xs text-muted-foreground">
             <span className="bg-linear-to-br from-accent-blue to-accent-purple bg-clip-text text-transparent font-medium">
-              {item.company}
+              {organization}
             </span>
             <span className="flex items-center gap-0.5">
               <Calendar className="size-3" />
-              {item.period}
+              {period}
             </span>
           </div>
         </div>
@@ -287,7 +289,12 @@ export default function Home() {
             <SectionHeader title="Experience" />
             <div className="grid grid-cols-1 gap-4">
               {HOME_EXPERIENCES.map((job) => (
-                <ExperienceCard key={job.role} item={job} />
+                <TimelineCard
+                  key={job.role}
+                  title={job.role}
+                  organization={job.company}
+                  period={job.period}
+                />
               ))}
             </div>
 
@@ -295,7 +302,13 @@ export default function Home() {
               <SectionHeader title="Education" />
               <div className="grid grid-cols-1 gap-4">
                 {HOME_EDUCATION.map((edu) => (
-                  <ExperienceCard key={edu.role} item={edu} education />
+                  <TimelineCard
+                    key={edu.program}
+                    title={edu.program}
+                    organization={edu.school}
+                    period={edu.period}
+                    education
+                  />
                 ))}
               </div>
             </div>
@@ -321,7 +334,11 @@ export default function Home() {
       <GitHubGraph />
 
       <section className="py-12 border-t border-foreground/25">
-        <SectionHeader title="My Toolkit" href="/skills" linkText="All skills" />
+        <SectionHeader
+          title="My Toolkit"
+          href="/skills"
+          linkText="All skills"
+        />
         <div className="flex flex-wrap gap-2">
           {CORE_SKILLS.map((skill) => (
             <span key={skill} className="skill-pill">
@@ -331,7 +348,7 @@ export default function Home() {
         </div>
       </section>
       <section id="projects" className="py-12">
-        <SectionHeader         title="Things I've Been Building" />
+        <SectionHeader title="Things I've Been Building" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {HOME_PROJECTS.map((project, index) => (
             <ShippedCard key={project.title} project={project} index={index} />

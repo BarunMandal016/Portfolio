@@ -1,44 +1,61 @@
 "use client"
 
-import { useContactForm } from "@/hooks/useContactForm"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { toast } from "sonner"
 import { Card, CardContent } from "@/components/ui/card"
-import { FormInput, FormTextarea } from "@/components/FormFields"
-import { Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react"
+import {
+  FormError,
+  FormInput,
+  FormSuccess,
+  FormTextarea,
+  SubmitButton,
+} from "@/components/FormFields"
+import { contactSchema, type ContactFormValues } from "@/lib/schemas"
+import { sendToWeb3Forms } from "@/lib/web3forms"
+
+const DEFAULT_VALUES: ContactFormValues = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+  botcheck: false,
+}
 
 export default function ContactForm() {
   const {
-    formData,
-    updateField,
-    submit,
+    register,
+    handleSubmit,
     reset,
-    isValid,
-    isSubmitting,
-    isSuccess,
-    error,
-  } = useContactForm()
+    setError,
+    clearErrors,
+    formState: { errors, isSubmitting, isSubmitSuccessful },
+  } = useForm({
+    resolver: zodResolver(contactSchema),
+    defaultValues: DEFAULT_VALUES,
+    mode: "onTouched",
+  })
 
-  if (isSuccess) {
+  const onSubmit = async (values: ContactFormValues) => {
+    try {
+      await sendToWeb3Forms({
+        ...values,
+        subject: values.subject || `Portfolio message from ${values.name}`,
+      })
+      toast.success("Message sent! I'll get back to you soon.")
+    } catch (error) {
+      setError("root", { message: (error as Error).message })
+    }
+  }
+
+  if (isSubmitSuccessful) {
     return (
-      <Card className="bg-card border-border">
-        <CardContent className="p-8 flex flex-col items-center text-center gap-4">
-          <div className="p-3 rounded-full bg-green-500/10">
-            <CheckCircle className="size-8 text-green-500" />
-          </div>
-          <div className="space-y-1">
-            <h3 className="text-lg font-bold">Message Sent!</h3>
-            <p className="text-sm text-muted-foreground">
-              Thank you for reaching out. I&apos;ll get back to you as soon as
-              possible.
-            </p>
-          </div>
-          <button
-            onClick={reset}
-            className="text-sm text-accent-blue hover:underline mt-2"
-          >
-            Send another message
-          </button>
-        </CardContent>
-      </Card>
+      <FormSuccess
+        title="Message Sent!"
+        description="Thank you for reaching out. I'll get back to you as soon as possible."
+        actionLabel="Send another message"
+        onAction={() => reset()}
+      />
     )
   }
 
@@ -47,16 +64,14 @@ export default function ContactForm() {
       <CardContent className="p-6">
         <form
           noValidate
-          onSubmit={(e) => {
-            e.preventDefault()
-            submit(new FormData(e.currentTarget).has("botcheck"))
-          }}
+          onSubmit={handleSubmit(onSubmit)}
+          onChange={() => errors.root && clearErrors("root")}
           className="space-y-4"
         >
           {/* Honeypot: hidden from users, bots that fill it get rejected by Web3Forms */}
           <input
             type="checkbox"
-            name="botcheck"
+            {...register("botcheck")}
             tabIndex={-1}
             autoComplete="off"
             aria-hidden="true"
@@ -66,63 +81,43 @@ export default function ContactForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormInput
               label="Name"
-              value={formData.name}
-              onChange={(v) => updateField("name", v)}
               placeholder="Your name"
               required
+              error={errors.name?.message}
+              {...register("name")}
             />
             <FormInput
               label="Email"
               type="email"
-              value={formData.email}
-              onChange={(v) => updateField("email", v)}
               placeholder="you@example.com"
               required
+              error={errors.email?.message}
+              {...register("email")}
             />
           </div>
 
           <FormInput
             label="Subject"
-            value={formData.subject}
-            onChange={(v) => updateField("subject", v)}
             placeholder="What is this about?"
+            {...register("subject")}
           />
 
           <FormTextarea
             label="Message"
-            value={formData.message}
-            onChange={(v) => updateField("message", v)}
             placeholder="Write your message here..."
             required
+            error={errors.message?.message}
+            {...register("message")}
           />
 
-          {error && (
-            <div
-              role="alert"
-              className="flex items-center gap-2 text-sm text-red-400 bg-red-400/10 px-3 py-2 rounded-lg"
-            >
-              <AlertCircle className="size-4 shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
+          <FormError message={errors.root?.message} />
 
-          <button
-            type="submit"
-            disabled={!isValid || isSubmitting}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-700 text-white text-sm font-medium cursor-pointer hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:opacity-50"
+          <SubmitButton
+            isSubmitting={isSubmitting}
+            className="bg-emerald-700 hover:bg-emerald-700/90"
           >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                Submitting...
-              </>
-            ) : (
-              <>
-                <Send className="size-4" />
-                Send Message
-              </>
-            )}
-          </button>
+            Send Message
+          </SubmitButton>
         </form>
       </CardContent>
     </Card>

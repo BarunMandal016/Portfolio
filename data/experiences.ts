@@ -1,4 +1,4 @@
-import type { HomeExperience } from "@/types";
+import type { HomeEducation, HomeExperience } from "@/types"
 
 export const HOME_EXPERIENCES: HomeExperience[] = [
   {
@@ -11,17 +11,17 @@ export const HOME_EXPERIENCES: HomeExperience[] = [
     company: "PMsquare",
     period: "Jun 2024 — Aug 2024",
   },
-];
+]
 
-export const HOME_EDUCATION: HomeExperience[] = [
+export const HOME_EDUCATION: HomeEducation[] = [
   {
-    role: "MSc Management with Data Analytics",
-    company: "BPP University, London, United Kingdom",
+    program: "MSc Management with Data Analytics",
+    school: "BPP University, London, United Kingdom",
     period: "Sep 2026 — Present",
   },
   {
-    role: "Bachelor in Computer Engineering",
-    company: "IOE-ERC, Dharan, Nepal",
+    program: "Bachelor in Computer Engineering",
+    school: "IOE-ERC, Dharan, Nepal",
     period: "Oct 2019 — Apr 2024",
   },
-];
+]

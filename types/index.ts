@@ -1,47 +1,45 @@
 // ── Navigation ──
 export interface NavItem {
-  name: string;
-  href: string;
+  name: string
+  href: string
 }
 
 // ── Skills ──
 export interface SkillBar {
-  name: string;
-  level: number;
+  name: string
+  level: number
 }
 
 export interface SkillCategory {
-  title: string;
-  accent: "blue" | "purple";
-  bars: SkillBar[];
-  pills: string[];
+  title: string
+  accent: "blue" | "purple"
+  bars: SkillBar[]
+  pills: string[]
 }
 
 // ── Contact ──
 export interface SocialLink {
-  label: string;
-  href: string;
-}
-
-// ── Contact Form ──
-export interface ContactFormData {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
+  label: string
+  href: string
 }
 
 // ── Assign Task ──
 export interface TaskComplexity {
-  label: string;
-  duration: string;
+  label: string
+  duration: string
 }
 
 // ── Home page ──
 export interface HomeExperience {
-  role: string;
-  company: string;
-  period: string;
+  role: string
+  company: string
+  period: string
+}
+
+export interface HomeEducation {
+  program: string
+  school: string
+  period: string
 }
 
 export interface HomeProject {
@@ -56,4 +54,4 @@ export interface HomeProject {
 }
 
 // ── Terminal ──
-export type TerminalResponses = Record<string, string>;
+export type TerminalResponses = Record<string, string>
