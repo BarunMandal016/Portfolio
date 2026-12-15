@@ -38,6 +38,7 @@ function ShippedCard({
   project: HomeProject
   index: number
 }) {
+  
   const [flipped, setFlipped] = useState(false)
   const accent = ACCENT_STYLES[project.accent]
 
