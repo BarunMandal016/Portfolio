@@ -16,12 +16,12 @@ export const HOME_EXPERIENCES: HomeExperience[] = [
 export const HOME_EDUCATION: HomeEducation[] = [
   {
     program: "MSc Management with Data Analytics",
-    school: "BPP University, London, United Kingdom",
+    school: "London, United Kingdom",
     period: "Sep 2026 — Present",
   },
   {
     program: "Bachelor in Computer Engineering",
-    school: "IOE-ERC, Dharan, Nepal",
+    school: "Dharan, Nepal",
     period: "Oct 2019 — Apr 2024",
   },
 ]
