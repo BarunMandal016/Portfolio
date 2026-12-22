@@ -19,8 +19,8 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
   },
   {
-    slug: "acre",
-    title: "Acre",
+    slug: "sprout",
+    title: "Sprout",
     description:
       "Lead-management project for real estate agents to track prospects, find opportunities, and follow their pipeline.",
     tag: "Personal Project",
@@ -35,40 +35,56 @@ export const HOME_PROJECTS: HomeProject[] = [
       "Property listing and client communication hub",
     ],
   },
-    {
-    slug: "hirematch",
-    title: "HireMatch",
-    description:
-      "Candidate-screening platform that compares resumes with job descriptions and provides summaries and ranked matches using vector search and GenAI.",
-    tag: "Work Project",
-    accent: "blue",
-    visual: { node: "AI Match", sub: "pgvector" },
-    metrics: ["📄 Resume matching", "🔄 SharePoint updates"],
-    tech: ["NestJS", "Next.js", "pgvector", "GenAI", "Redis"],
-    details: [
-      "Compared resumes with job descriptions to generate candidate overviews and ranked matches.",
-      "Generated interview questions tailored to a candidate's CV and role requirements, helping reduce interview-preparation time.",
-      "Implemented vector search to find relevant candidate matches.",
-      "Added shared notes so teams could collaborate across the hiring pipeline.",
-      "Processed new resumes incrementally from SharePoint change events.",
-    ],
-  },
   {
-    slug: "hamro-mart",
-    title: "Hamro Mart",
+    slug:"marketmint",
+    title: "MarketMint",
     description:
-      "E-commerce project with a storefront, cart, checkout, and admin tools for inventory and orders.",
-    tag: "Personal Project",
+      "Agentic solution for B2B business owners — AI agents that market your business and products for you.",
+    tag: "Coming Soon",
     accent: "amber",
-    visual: { node: "Storefront", sub: "checkout" },
-    metrics: ["🛒 E-commerce", "📦 Inventory + orders", "💳 Payments"],
-    tech: ["Next.js", "Node.js", "PostgreSQL", "Redis"],
+    visual: { node: "AI Agent", sub: "marketing" },
+    metrics: ["🤖 Agentic AI", "📣 Auto marketing", "🏢 B2B"],
+    tech: ["Next.js", "GenAI", "Node.js"],
     details: [
-      "Product catalog with search, filtering, and category browsing",
-      "Cart and checkout flow with order tracking",
-      "Admin dashboard for managing inventory, orders, and customers",
+      "Autonomous agents that draft and run marketing campaigns for businesses and products",
+      "Business-owner dashboard to steer tone, audience, and goals",
+      "Built for B2B — agents tailor outreach per client segment",
     ],
   },
+  //   {
+  //   slug: "hirematch",
+  //   title: "HireMatch",
+  //   description:
+  //     "Candidate-screening platform that compares resumes with job descriptions and provides summaries and ranked matches using vector search and GenAI.",
+  //   tag: "Work Project",
+  //   accent: "blue",
+  //   visual: { node: "AI Match", sub: "pgvector" },
+  //   metrics: ["📄 Resume matching", "🔄 SharePoint updates"],
+  //   tech: ["NestJS", "Next.js", "pgvector", "GenAI", "Redis"],
+  //   details: [
+  //     "Compared resumes with job descriptions to generate candidate overviews and ranked matches.",
+  //     "Generated interview questions tailored to a candidate's CV and role requirements, helping reduce interview-preparation time.",
+  //     "Implemented vector search to find relevant candidate matches.",
+  //     "Added shared notes so teams could collaborate across the hiring pipeline.",
+  //     "Processed new resumes incrementally from SharePoint change events.",
+  //   ],
+  // },
+  // {
+  //   slug: "hamro-mart",
+  //   title: "Hamro Mart",
+  //   description:
+  //     "E-commerce project with a storefront, cart, checkout, and admin tools for inventory and orders.",
+  //   tag: "Personal Project",
+  //   accent: "amber",
+  //   visual: { node: "Storefront", sub: "checkout" },
+  //   metrics: ["🛒 E-commerce", "📦 Inventory + orders", "💳 Payments"],
+  //   tech: ["Next.js", "Node.js", "PostgreSQL", "Redis"],
+  //   details: [
+  //     "Product catalog with search, filtering, and category browsing",
+  //     "Cart and checkout flow with order tracking",
+  //     "Admin dashboard for managing inventory, orders, and customers",
+  //   ],
+  // },
 ]
 
 export const getProject = (slug: string) =>
