@@ -18,7 +18,7 @@ export async function GET(
   if (!project) return new Response("Not found", { status: 404 })
 
   return renderOgImage({
-    eyebrow: `${AUTHOR_NAME} · ${project.tag}`,
+    eyebrow: `${AUTHOR_NAME}${project.status === "coming-soon" ? " · Coming Soon" : ""}`,
     title: project.title,
     description: project.description,
     tags: project.tech,

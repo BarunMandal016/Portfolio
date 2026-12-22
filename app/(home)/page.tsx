@@ -39,7 +39,6 @@ function ShippedCard({
   project: HomeProject
   index: number
 }) {
-  
   const [flipped, setFlipped] = useState(false)
   const accent = ACCENT_STYLES[project.accent]
 
@@ -83,30 +82,24 @@ function ShippedCard({
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-4 mt-auto border-t">
+              <div className="flex items-center justify-between gap-3 pt-4 mt-auto border-t">
                 <button
                   type="button"
                   onClick={() => setFlipped(true)}
-                  className={`${BTN_CLASSES} ${accent.btn}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  View details <ArrowRight className="size-3.5" />
+                  Details <ArrowRight className="size-3.5" />
                 </button>
-                {project.links?.live && (
+                {project.status !== "coming-soon" && project.links?.live && (
                   <a
                     href={project.links.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${BTN_CLASSES} ${accent.btn}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-linear-to-r from-accent-blue to-accent-purple px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
                   >
-                    Live demo <ExternalLink className="size-3.5" />
+                    View live demo <ExternalLink className="size-3.5" />
                   </a>
                 )}
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Case study →
-                </Link>
               </div>
             </div>
           </div>
@@ -117,9 +110,11 @@ function ShippedCard({
               <h3 className={`text-xl font-bold ${libreBaskerville.className}`}>
                 {project.title}
               </h3>
-              <span className={`${TAG_CLASSES} ${accent.tag} shrink-0`}>
-                {project.tag}
-              </span>
+              {project.status === "coming-soon" && (
+                <span className={`${TAG_CLASSES} ${accent.tag} shrink-0`}>
+                  Coming Soon
+                </span>
+              )}
             </div>
             <ul className="space-y-2.5 overflow-y-auto grow">
               {project.details.map((detail) => (
@@ -128,13 +123,21 @@ function ShippedCard({
                 </li>
               ))}
             </ul>
-            <button
-              type="button"
-              onClick={() => setFlipped(false)}
-              className={`${BTN_CLASSES} ${accent.btn} self-start`}
-            >
-              <ArrowRight className="size-3.5 rotate-180" /> Back
-            </button>
+            <div className="flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setFlipped(false)}
+                className={`${BTN_CLASSES} ${accent.btn}`}
+              >
+                <ArrowRight className="size-3.5 rotate-180" /> Back
+              </button>
+              <Link
+                href={`/projects/${project.slug}`}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Case study →
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -87,7 +87,7 @@ const COMMANDS: Record<string, TerminalCommand> = {
     run: () => [
       ...HOME_PROJECTS.map(
         (project) =>
-          `  ${project.slug.padEnd(18)}${project.title} · ${project.tag}`,
+          `  ${project.slug.padEnd(18)}${project.title}${project.status === "coming-soon" ? " · Coming Soon" : ""}`,
       ),
       "",
       "Open one with: project <name>",

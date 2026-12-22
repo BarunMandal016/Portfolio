@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: Props) {
 
         {project.links && (
           <div className="mt-5 flex flex-wrap gap-3">
-            {project.links.live && (
+            {project.status !== "coming-soon" && project.links.live && (
               <a
                 href={project.links.live}
                 target="_blank"

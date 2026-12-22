@@ -6,7 +6,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     title: "MarketMint",
     description:
       "Agentic solution for B2B business owners — AI agents that market your business and products for you.",
-    tag: "Coming Soon",
+    status: "coming-soon",
     accent: "amber",
     visual: { node: "AI Agent", sub: "marketing" },
     metrics: ["🤖 Agentic AI", "📣 Auto marketing", "🏢 B2B"],
@@ -23,7 +23,6 @@ export const HOME_PROJECTS: HomeProject[] = [
     title: "Callback",
     description:
       "Job-search project for international students exploring opportunity discovery, listing screening, resume tailoring, and recruiter-contact lookup.",
-    tag: "Personal Project",
     accent: "blue",
     visual: { node: "Job Search", sub: "auto apply" },
     metrics: ["🔎 Job discovery", "📝 Resume tailoring", "📧 Recruiter lookup"],
@@ -41,7 +40,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     title: "Sprout",
     description:
       "Lead-management project for real estate agents to track prospects, find opportunities, and follow their pipeline.",
-    tag: "Personal Project",
+    status: "coming-soon",
     accent: "blue",
     visual: { node: "Real Estate", sub: "lead tracking" },
     metrics: ["📍 Lead tracking", "🎯 Lead discovery", "📊 Pipeline mgmt"],

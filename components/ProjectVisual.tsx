@@ -21,9 +21,11 @@ export default function ProjectVisual({
         className,
       )}
     >
-      <span className={`${TAG_CLASSES} ${accent.tag} absolute top-3 right-3`}>
-        {project.tag}
-      </span>
+      {project.status === "coming-soon" && (
+        <span className={`${TAG_CLASSES} ${accent.tag} absolute top-3 right-3`}>
+          Coming Soon
+        </span>
+      )}
       <div className="w-20 h-24 rounded-md border border-foreground/20 bg-foreground/5 p-2.5 space-y-2">
         {DOC_LINE_WIDTHS.map((width) => (
           <div

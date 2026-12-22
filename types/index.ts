@@ -47,7 +47,7 @@ export interface HomeProject {
   slug: string
   title: string
   description: string
-  tag: string
+  status?: "coming-soon"
   accent: "blue" | "purple" | "amber"
   visual: { node: string; sub: string }
   metrics: string[]
