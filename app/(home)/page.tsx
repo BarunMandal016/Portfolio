@@ -6,6 +6,7 @@ import {
   Briefcase,
   ArrowRight,
   Calendar,
+  ExternalLink,
   GraduationCap,
   Target,
 } from "lucide-react"
@@ -82,7 +83,7 @@ function ShippedCard({
                 ))}
               </div>
 
-              <div className="flex items-center justify-between pt-4 mt-auto border-t">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-4 mt-auto border-t">
                 <button
                   type="button"
                   onClick={() => setFlipped(true)}
@@ -90,6 +91,16 @@ function ShippedCard({
                 >
                   View details <ArrowRight className="size-3.5" />
                 </button>
+                {project.links?.live && (
+                  <a
+                    href={project.links.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${BTN_CLASSES} ${accent.btn}`}
+                  >
+                    Live demo <ExternalLink className="size-3.5" />
+                  </a>
+                )}
                 <Link
                   href={`/projects/${project.slug}`}
                   className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"

@@ -11,6 +11,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     visual: { node: "AI Agent", sub: "marketing" },
     metrics: ["🤖 Agentic AI", "📣 Auto marketing", "🏢 B2B"],
     tech: ["Next.js", "GenAI", "Node.js"],
+    links: { live: "https://marketmint.quelogs.com/" },
     details: [
       "Autonomous agents that draft and run marketing campaigns for businesses and products",
       "Business-owner dashboard to steer tone, audience, and goals",
@@ -27,6 +28,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     visual: { node: "Job Search", sub: "auto apply" },
     metrics: ["🔎 Job discovery", "📝 Resume tailoring", "📧 Recruiter lookup"],
     tech: ["Next.js", "Python", "Node.js", "Job APIs", "GenAI"],
+    links: { live: "https://callback.quelogs.com/" },
     details: [
       "Searches multiple job sources for relevant opportunities",
       "Flags suspicious or potentially misleading listings for review",
@@ -44,6 +46,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     visual: { node: "Real Estate", sub: "lead tracking" },
     metrics: ["📍 Lead tracking", "🎯 Lead discovery", "📊 Pipeline mgmt"],
     tech: ["Next.js", "Node.js", "PostgreSQL", "Maps API"],
+    links: { live: "https://sprout.quelogs.com/" },
     details: [
       "Lead tracking and management for real estate agents",
       "Lead discovery and sourcing tools to find new opportunities",
