@@ -2,6 +2,22 @@ import type { HomeProject } from "@/types"
 
 export const HOME_PROJECTS: HomeProject[] = [
   {
+    slug: "marketmint",
+    title: "MarketMint",
+    description:
+      "Agentic solution for B2B business owners — AI agents that market your business and products for you.",
+    tag: "Coming Soon",
+    accent: "amber",
+    visual: { node: "AI Agent", sub: "marketing" },
+    metrics: ["🤖 Agentic AI", "📣 Auto marketing", "🏢 B2B"],
+    tech: ["Next.js", "GenAI", "Node.js"],
+    details: [
+      "Autonomous agents that draft and run marketing campaigns for businesses and products",
+      "Business-owner dashboard to steer tone, audience, and goals",
+      "Built for B2B — agents tailor outreach per client segment",
+    ],
+  },
+  {
     slug: "callback",
     title: "Callback",
     description:
@@ -33,22 +49,6 @@ export const HOME_PROJECTS: HomeProject[] = [
       "Lead discovery and sourcing tools to find new opportunities",
       "Pipeline analytics and performance insights",
       "Property listing and client communication hub",
-    ],
-  },
-  {
-    slug:"marketmint",
-    title: "MarketMint",
-    description:
-      "Agentic solution for B2B business owners — AI agents that market your business and products for you.",
-    tag: "Coming Soon",
-    accent: "amber",
-    visual: { node: "AI Agent", sub: "marketing" },
-    metrics: ["🤖 Agentic AI", "📣 Auto marketing", "🏢 B2B"],
-    tech: ["Next.js", "GenAI", "Node.js"],
-    details: [
-      "Autonomous agents that draft and run marketing campaigns for businesses and products",
-      "Business-owner dashboard to steer tone, audience, and goals",
-      "Built for B2B — agents tailor outreach per client segment",
     ],
   },
   //   {
