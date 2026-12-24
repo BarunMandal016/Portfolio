@@ -35,24 +35,6 @@ export const HOME_PROJECTS: HomeProject[] = [
       "Supports recruiter-contact discovery and application workflows",
     ],
   },
-  {
-    slug: "sprout",
-    title: "Sprout",
-    description:
-      "Lead-management project for real estate agents to track prospects, find opportunities, and follow their pipeline.",
-    status: "coming-soon",
-    accent: "blue",
-    visual: { node: "Real Estate", sub: "lead tracking" },
-    metrics: ["📍 Lead tracking", "🎯 Lead discovery", "📊 Pipeline mgmt"],
-    tech: ["Next.js", "Node.js", "PostgreSQL", "Maps API"],
-    links: { live: "https://sprout.quelogs.com/" },
-    details: [
-      "Lead tracking and management for real estate agents",
-      "Lead discovery and sourcing tools to find new opportunities",
-      "Pipeline analytics and performance insights",
-      "Property listing and client communication hub",
-    ],
-  },
   //   {
   //   slug: "hirematch",
   //   title: "HireMatch",
